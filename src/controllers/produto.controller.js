@@ -37,3 +37,22 @@ exports.deletar = (req, res) => {
         res.json({ deleted: this.changes });
     });
 };
+
+exports.atualizarEstoque = (req, res) => {
+    const { quantidade } = req.body;
+    db.run(
+        'UPDATE produtos SET quantidade = quantidade + ? WHERE id = ?',
+        [quantidade, req.params.id],
+        function(err) {
+            if (err) return res.status(500).json({ error: err.message });
+            res.json({ message: 'Estoque atualizado', updated: this.changes });
+        }
+    );
+};
+
+exports.listarEstoqueBaixo = (req, res) => {
+    db.all('SELECT * FROM produtos WHERE quantidade <= quantidade_minima', [], (err, rows) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json(rows);
+    });
+};

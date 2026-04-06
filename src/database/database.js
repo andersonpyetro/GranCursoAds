@@ -11,7 +11,9 @@ db.serialize(() => {
                                                 nome TEXT,
                                                 descricao TEXT,
                                                 preco REAL,
-                                                codigo_barras TEXT
+                                                codigo_barras TEXT,
+                                                quantidade INTEGER DEFAULT 0,
+                                                quantidade_minima INTEGER DEFAULT 5
         )
     `);
 
